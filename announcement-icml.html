@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #05060f; }
+  #stage { position: relative; width: 1200px; height: 1200px; overflow: hidden;
+    font-family: "Inter", sans-serif; color: #eceeff; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .overlay { position: absolute; inset: 0;
+    background:
+      radial-gradient(55% 40% at 82% 6%, rgba(9, 60, 142, 0.32), transparent 60%),
+      radial-gradient(50% 35% at 12% 96%, rgba(34,211,238,.2), transparent 60%),
+      linear-gradient(180deg, rgba(5,6,15,.62) 0%, rgba(5,6,15,.18) 30%, rgba(5,6,15,.55) 62%, rgba(5,6,15,.93) 100%); }
+  .graph { position: absolute; inset: 0; z-index: 1; }
+  .content { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 0 90px; }
+  .top { position: absolute; top: 64px; left: 90px; right: 90px; display: flex;
+    align-items: center; justify-content: space-between; z-index: 3; }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .24em;
+    text-transform: uppercase; color: #d7dbf5; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .spotlight { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 24px;
+    letter-spacing: .04em; padding: 12px 24px; border-radius: 999px; color: #2a1c02;
+    background: linear-gradient(120deg, #f59e0b, #fde047); box-shadow: 0 14px 44px -10px rgba(245,176,11,.6); }
+  .frame { width: 210px; height: 210px; border-radius: 30px; overflow: hidden;
+    border: 5px solid rgba(255,255,255,.92); box-shadow: 0 24px 60px -16px rgba(0,0,0,.7);
+    margin-bottom: 26px; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .icmlcard { background: rgba(255,255,255,.96); border-radius: 22px; padding: 30px 44px;
+    margin-bottom: 32px; box-shadow: 0 22px 60px -18px rgba(0,0,0,.6); }
+  .icmlcard img { width: 360px; height: auto; display: block; }
+  .title { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 172px; line-height: .9;
+    letter-spacing: -.03em; margin: 6px 0 22px;
+    color: #3b82f6;
+    filter: drop-shadow(0 8px 36px rgba(59,130,246,.45)); }
+  .subtitle { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 46px; line-height: 1.15;
+    color: #fff; max-width: 28ch; margin: 0 auto 30px; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  .spotnote { font-size: 28px; color: #eceeff; margin-bottom: 26px; }
+  .spotnote b { color: #fde047; font-weight: 600; }
+  .coauthors { font-size: 23px; color: #c3c7e8; line-height: 1.7; max-width: none;
+    text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+  .coauthors .me { font-size: 28px; font-weight: 700; color: #fff; }
+  .coauthors .eq { color: #22d3ee; font-weight: 700; vertical-align: super; font-size: .55em; }
+  .eqnote { font-family: "JetBrains Mono", monospace; font-size: 17px; color: #9aa0cf;
+    letter-spacing: .04em; margin-top: 14px; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .eqnote .eqm { color: #22d3ee; font-weight: 700; }
+  .credit { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center;
+    font-family: "JetBrains Mono", monospace; font-size: 14px; color: rgba(214,218,243,.6); z-index: 3; }
+  .logo-panel { position: absolute; left: 92px; top: 1008px; width: 1016px; height: 132px; z-index: 3;
+    border-radius: 16px; background: rgba(255,255,255,.92);
+    box-shadow: 0 18px 42px -22px rgba(0,0,0,.72); }
+  .logos { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .partner-logo { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto;
+    transform: translate(-50%, -50%); display: block; filter: var(--filter, none); }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <img class="bg" src="assets/seoul.jpg" alt="Seoul skyline at night" />
+    <div class="overlay"></div>
+    <svg class="graph" viewBox="0 0 1200 1200" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <div class="top">
+      <span class="eyebrow">ICML 2026 · Seoul, South Korea</span>
+      <span class="spotlight">★ Spotlight</span>
+    </div>
+
+    <div class="content">
+      <div class="icmlcard"><img src="assets/logos/ICML-logo.svg" alt="ICML 2026" /></div>
+      <div class="title">MIRA</div>
+      <div class="subtitle">A Score for Conditional Distribution Accuracy and Model Comparison</div>
+      <div class="coauthors"><strong class="me">Sammy Sharief<span class="eq">*</span></strong> · <strong class="me">Justine Zeghal<span class="eq">*</span></strong><br>Gabriel Missael Barco · Pablo Lemos<br>Yashar Hezaveh · Laurence Perreault-Levasseur</div>
+      <div class="eqnote"><span class="eqm">*</span> Equal contribution</div>
+    </div>
+
+    <div class="logo-panel"></div>
+    <div class="logos">
+      <!-- Logo controls: --x/--y are center coordinates on the 1200x1200 canvas; --w is width. -->
+      <img class="partner-logo" style="--x: 245px; --y: 1054px; --w: 245px;" src="assets/logos/EN_Co-fundedbytheEU_RGB_POS.png" alt="Co-funded by the European Union" />
+      <img class="partner-logo" style="--x: 445px; --y: 1054px; --w: 150px;" src="assets/logos/DeMythIf_AI_Logo.png" alt="DeMythif.AI" />
+      <img class="partner-logo" style="--x: 608px; --y: 1054px; --w: 175px;" src="assets/logos/CosmoStat_Logo_transparent.png" alt="CosmoStat" />
+      <img class="partner-logo" style="--x: 747px; --y: 1060px; --w: 100px;" src="assets/logos/LOGO-CEA_ROUGE-SUR-BLANC.png" alt="CEA" />
+      <img class="partner-logo" style="--x: 960px; --y: 1048px; --w: 290px;" src="assets/logos/DATAIA-h.png" alt="DATAIA - Universite Paris-Saclay" />
+      <img class="partner-logo" style="--x: 430px; --y: 1114px; --w: 135px;" src="assets/logos/MILA_LOGO.png" alt="Mila" />
+      <img class="partner-logo" style="--x: 600px; --y: 1114px; --w: 230px;" src="assets/logos/SandBox_AQ.png" alt="SandboxAQ" />
+      <img class="partner-logo" style="--x: 835px; --y: 1114px; --w: 250px; --filter: invert(1);" src="assets/logos/Ciela_Logo_White_Background.png" alt="Ciela Institute" />
+    </div>
+    <div class="credit">Seoul skyline: Takipoint123 / Wikimedia Commons · CC BY-SA 4.0</div>
+  </div>
+
+<script>
+  const svg = document.querySelector('.graph');
+  const NS = 'http://www.w3.org/2000/svg';
+  function cluster(cx, cy, spread, count) {
+    const nodes = [];
+    for (let i = 0; i < count; i++) {
+      nodes.push({ x: cx + (Math.random() - 0.5) * spread, y: cy + (Math.random() - 0.5) * spread });
+    }
+    nodes.forEach((n, i) => {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const d = Math.hypot(n.x - m.x, n.y - m.y);
+        if (d < spread * 0.42) {
+          const l = document.createElementNS(NS, 'line');
+          l.setAttribute('x1', n.x); l.setAttribute('y1', n.y);
+          l.setAttribute('x2', m.x); l.setAttribute('y2', m.y);
+          l.setAttribute('stroke', 'rgba(214,222,255,.28)'); l.setAttribute('stroke-width', '1');
+          svg.appendChild(l);
+        }
+      }
+    });
+    nodes.forEach(n => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', n.x); c.setAttribute('cy', n.y);
+      c.setAttribute('r', (Math.random() * 3 + 2).toFixed(1));
+      c.setAttribute('fill', 'rgba(230,235,255,.5)');
+      svg.appendChild(c);
+    });
+  }
+  cluster(1040, 150, 320, 11);
+  cluster(140, 1050, 280, 9);
+  cluster(150, 250, 240, 8);
+  cluster(1080, 690, 240, 7);
+  cluster(1010, 1050, 240, 8);
+</script>
+</body>
+</html>
